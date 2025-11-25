@@ -3,7 +3,7 @@ name = "pqrs"
 version = "0.3.2"
 authors = ["Manoj Karthick"]
 description = "Apache Parquet command-line tools and utilities"
-edition = "2018"
+edition = "2024"
 license = "MIT/Apache-2.0"
 readme = "README.md"
 homepage = "https://github.com/manojkarthick/pqrs"
@@ -15,9 +15,9 @@ categories = ["command-line-utilities"]
 thiserror = "1.0.30"
 log = "0.4.16"
 env_logger = "0.9.0"
-parquet = { version = "51.0.0", features = ["cli"] }
-arrow = { version = "51.0.0", features = ["chrono-tz"] }
-arrow-schema = { version = "51.0.0", features = ["serde"] }
+parquet = { version = "57.0.0", features = ["cli"] }
+arrow = { version = "57.0.0", features = ["chrono-tz"] }
+arrow-schema = { version = "57.0.0", features = ["serde"] }
 clap = { version = "4.2.7", features = ["derive"] }
 rand = "0.8.5"
 walkdir = "2.3.2"

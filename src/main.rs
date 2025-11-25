@@ -32,10 +32,14 @@ struct Args {
 fn main() -> Result<(), PQRSError> {
     let args = Args::parse();
 
-    if args.debug {
-        std::env::set_var("RUST_LOG", "debug");
-    }
-    env_logger::init();
+    let log_level = std::env::var("RUST_LOG").unwrap_or_else(|_| {
+        if args.debug {
+            "debug".to_string()
+        } else {
+            "info".to_string()
+        }
+    });
+    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or(log_level)).init();
 
     log::debug!("args: {:?}", args);
 
